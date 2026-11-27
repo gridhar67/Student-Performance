@@ -1,11 +1,12 @@
 import pandas as pd
 def validate_student(data):
-    required_columns = [
+    required_columns =[
         "Gender",
         "AttendanceRate",
         "StudyHoursPerWeek",
         "PreviousGrade"
     ]
+    
     # Check missing columns
     for column in required_columns:
         if column not in data:

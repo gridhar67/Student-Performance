@@ -90,9 +90,7 @@
     </style>
 
 </head>
-
 <body>
-
     <div class="container">
 
         <h1>Student Performance Prediction</h1>
@@ -109,39 +107,25 @@
             </select>
 
             <label>Attendance Rate (%)</label>
-
             <input type="number" id="AttendanceRate"
                    min="0" max="100" value="85" required>
-
             <label>Study Hours Per Week</label>
-
             <input type="number" id="StudyHoursPerWeek"
                    min="0" value="20" required>
-
             <label>Previous Grade</label>
-
             <input type="number" id="PreviousGrade"
                    min="0" max="100" value="75" required>
-
             <button type="submit" id="predictBtn">
                 Predict Performance
             </button>
-
         </form>
-
         <div id="result" style="display:none;"></div>
-
     </div>
-
     <script>
-
         const API_URL = "http://127.0.0.1:8000/predict";
-
         document.getElementById("predictionForm")
         .addEventListener("submit", async function(event) {
-
             event.preventDefault();
-
             const resultDiv = document.getElementById("result");
             const button = document.getElementById("predictBtn");
 
@@ -201,7 +185,5 @@
         });
 
     </script>
-
 </body>
-
 </html>
