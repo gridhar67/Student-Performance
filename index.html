@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Performance Prediction</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 35px;
+            width: 100%;
+            max-width: 450px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #243b55;
+            margin-bottom: 10px;
+        }
+
+        p {
+            text-align: center;
+            color: gray;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #243b55;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #141e30;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e8f5e9;
+            border-radius: 8px;
+            color: #1b5e20;
+            text-align: center;
+            overflow-wrap: anywhere;
+        }
+
+        .error {
+            background: #ffebee !important;
+            color: #b71c1c !important;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Student Performance Prediction</h1>
+
+        <p>Enter student details to predict performance</p>
+
+        <form id="predictionForm">
+
+            <label>Gender</label>
+
+            <select id="Gender">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+            </select>
+
+            <label>Attendance Rate (%)</label>
+
+            <input type="number" id="AttendanceRate"
+                   min="0" max="100" value="85" required>
+
+            <label>Study Hours Per Week</label>
+
+            <input type="number" id="StudyHoursPerWeek"
+                   min="0" value="20" required>
+
+            <label>Previous Grade</label>
+
+            <input type="number" id="PreviousGrade"
+                   min="0" max="100" value="75" required>
+
+            <button type="submit" id="predictBtn">
+                Predict Performance
+            </button>
+
+        </form>
+
+        <div id="result" style="display:none;"></div>
+
+    </div>
+
+    <script>
+
+        const API_URL = "http://127.0.0.1:8000/predict";
+
+        document.getElementById("predictionForm")
+        .addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const resultDiv = document.getElementById("result");
+            const button = document.getElementById("predictBtn");
+
+            const data = {
+                Gender: document.getElementById("Gender").value,
+                AttendanceRate: Number(document.getElementById("AttendanceRate").value),
+                StudyHoursPerWeek: Number(document.getElementById("StudyHoursPerWeek").value),
+                PreviousGrade: Number(document.getElementById("PreviousGrade").value)
+            };
+
+            resultDiv.style.display = "block";
+            resultDiv.classList.remove("error");
+            resultDiv.innerText = "Predicting...";
+
+            button.disabled = true;
+
+            try {
+
+                const response = await fetch(API_URL, {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify(data)
+
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(JSON.stringify(result));
+                }
+
+                resultDiv.innerText =
+                    "Prediction Result: " + JSON.stringify(result);
+
+            }
+
+            catch(error) {
+
+                resultDiv.classList.add("error");
+
+                resultDiv.innerText =
+                    "Error: " + error.message;
+
+                console.error(error);
+
+            }
+
+            finally {
+                button.disabled = false;
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
